@@ -22,6 +22,7 @@
     <licenses>
         <license>
             <name>0BSD</name>
+            <url>https://tukaani.org/xz/xz-java-0bsd.txt</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
