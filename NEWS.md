@@ -2,6 +2,36 @@
 XZ for Java release notes
 =========================
 
+1.13 (2026-12-13)
+-----------------
+
+  * Fix the return value of `SeekableXZInputStream.read` at the end
+    of the file:
+
+      - `read()` could return an extra byte before returning -1.
+        The extra byte was the same byte that was returned by the
+        previous `read()` or 0x00 if it was the first `read()` call.
+
+      - `read(byte[])` and `read(byte[],int,int)` could return 0.
+        Calling the method again would correctly return -1.
+
+  * Fix two header parsing bugs that affected `SeekableXZInputStream`
+    with invalid and likely-invalid .xz files.
+
+  * Reject invalid BCJ filter start offsets when decoding .xz files.
+
+  * Revise the x86 BCJ filter to make the code similar to the version
+    in XZ Utils 5.8.5.
+
+  * Add license URL in the POM file.
+
+  * The binaries of 1.13 in the Maven Central require Java 8 and
+    contain optimized classes for Java >= 9 as multi-release JAR.
+    They were built with OpenJDK 21.0.13.1 on GNU/Linux and can be
+    reproduced using the following command:
+
+        SOURCE_DATE_EPOCH=1797177600 TZ=UTC0 ant maven
+
 1.12 (2026-03-01)
 -----------------
 
