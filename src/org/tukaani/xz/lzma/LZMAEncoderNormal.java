@@ -456,8 +456,8 @@ final class LZMAEncoderNormal extends LZMAEncoder {
             if (len2Limit > niceLen)
                 len2Limit = niceLen;
 
-            int len2 = lz.getMatchLen(len + 1, opts[optCur].reps[rep],
-                                      len2Limit);
+            int repVal = opts[optCur].reps[rep];
+            int len2 = lz.getMatchLen(len + 1, repVal, len2Limit);
 
             if (len2 >= MATCH_LEN_MIN) {
                 // Rep
@@ -468,7 +468,7 @@ final class LZMAEncoderNormal extends LZMAEncoder {
 
                 // Literal
                 int curByte = lz.getByte(len, 0);
-                int matchByte = lz.getByte(0); // lz.getByte(len, len)
+                int matchByte = lz.getByte(len, repVal + 1);
                 int prevByte = lz.getByte(len, 1);
                 price += literalEncoder.getPrice(curByte, matchByte, prevByte,
                                                  pos + len, nextState);
@@ -546,7 +546,7 @@ final class LZMAEncoderNormal extends LZMAEncoder {
 
                     // Literal
                     int curByte = lz.getByte(len, 0);
-                    int matchByte = lz.getByte(0); // lz.getByte(len, len)
+                    int matchByte = lz.getByte(len, dist + 1);
                     int prevByte = lz.getByte(len, 1);
                     int price = matchAndLenPrice
                             + literalEncoder.getPrice(curByte, matchByte,
